@@ -71,9 +71,9 @@ if exists("g:more_features_checker")
 endif
 
 Plugin 'tpope/vim-commentary'
-Plugin 'tpope/vim-abolish'
+" Plugin 'tpope/vim-abolish'
 Plugin 'wesQ3/vim-windowswap'
-Plugin 'tpope/vim-repeat'
+" Plugin 'tpope/vim-repeat'
 Plugin 'svermeulen/vim-easyclip'
 Plugin 'christoomey/vim-tmux-navigator'
 Plugin 'vim-scripts/UnconditionalPaste'
@@ -82,15 +82,13 @@ Plugin 'drmikehenry/vim-extline'
 "keep window on buffer delete
 Plugin 'kwbdi.vim'
 Plugin 'terryma/vim-multiple-cursors'
-" Plugin 'suan/vim-instant-markdown'
-"You first need to have node.js with npm installed.
-"    [sudo] npm -g install instant-markdown-d
-Plugin 'jamessan/vim-gnupg'
 " gives you ability to diff swp files during recovery
 Plugin 'chrisbra/Recover.vim'
 Plugin 'jpalardy/vim-slime'
 Plugin 'tpope/vim-surround'
 
+Plugin 'junegunn/fzf'
+Plugin 'junegunn/fzf.vim'
 " The following are examples of different formats supported.
 " Keep Plugin commands between vundle#begin/end.
 " plugin on GitHub repo
@@ -186,8 +184,6 @@ nnoremap cp "_dwhp
 
 nnoremap <leader>pi :PluginInstall<CR>
 
-nnoremap <silent> <leader>a :call<space>ToggleNumberMapping()<cr>
-
 noremap ; :
 noremap : ;
 
@@ -197,3 +193,9 @@ nnoremap <leader>spn :set nospell<cr>
 
 " generate pdf `:hardcopy > myfile.ps`  then `ps2pdf your_ps_file.ps`
 
+" fzf mappings
+
+nnoremap <silent> <c-p> :Files<cr>
+nnoremap <silent> <c-m> :Buffers<cr>
+nnoremap <silent> <c-]> :GFiles?<cr>
+let g:fzf_layout = { 'down': '~25%' }
