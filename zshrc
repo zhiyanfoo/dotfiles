@@ -64,3 +64,4 @@ source '/usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/completion.
 
 source ~/.rvm/scripts/rvm
 source ~/.secrets/secrets.sh
+export PROMPT="🔥 "
