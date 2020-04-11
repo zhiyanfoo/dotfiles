@@ -28,7 +28,6 @@ then
 fi
 
 export PATH="$PATH:$HOME/.rvm/bin" # Add RVM to PATH for scripting
-export PATH="$PATH:$HOME/Courses/nand2tetris2/tools"
 export PATH="/usr/local/opt/gnu-sed/libexec/gnubin:$PATH"
 
 # zsh autocomplete uses the variable fpath
@@ -67,3 +66,4 @@ source '/usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/completion.
 source ~/.rvm/scripts/rvm
 source ~/.secrets/secrets
 export PROMPT="🔥 "
+export NVIM_LISPWORDS="$HOME/.config/nvimlispwords.lua"
