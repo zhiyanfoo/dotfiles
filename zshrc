@@ -22,7 +22,6 @@ export HISTFILE=~/.zsh_history
 export PATH="$PATH:$HOME/.rvm/bin" # Add RVM to PATH for scripting
 export PATH="/usr/local/opt/gnu-sed/libexec/gnubin:$PATH"
 
-
 # zsh autocomplete uses the variable fpath
 # add custom to ~/.zsh-completion
 # COMPLETION SETTINGS
@@ -81,8 +80,9 @@ function bash-ctrl-d() {
 }
 zle -N bash-ctrl-d
 bindkey "^d" bash-ctrl-d
+bindkey -e
 
-[[ -s "/Users/zhiyan/.gvm/scripts/gvm" ]] && source "/Users/zhiyan/.gvm/scripts/gvm"
+[[ -s "/Users/zhiyanfoo/.gvm/scripts/gvm" ]] && source "/Users/zhiyanfoo/.gvm/scripts/gvm"
 
 export NNN_FIFO=/tmp/nnn.fifo
 export NNN_PLUG='p:preview-tui'
@@ -96,3 +96,7 @@ eval "$(jenv init -)"
 
 export LC_ALL=en_US.utf-8
 export LANG=en_US.utf-8
+
+do
+    source $file
+done
