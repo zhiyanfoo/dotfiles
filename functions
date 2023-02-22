@@ -31,7 +31,6 @@ function gitrmbunch() {
     git ls-files | grep $1 | xargs git rm
 }
 
-
 function jcr() { 
     javac $1; 
     java $(basename $1 .java);
@@ -42,7 +41,6 @@ function gcr() {
         ./out
     fi
 }
-
 
 function create_session {
     session="$1"
@@ -61,4 +59,12 @@ function create_session {
     else
         echo "session already created"
     fi
+}
+
+gch() {
+ git checkout "$(git branch | fzf| tr -d '[:space:]')"
+}
+
+gcha() {
+ git checkout "$(git branch --all | fzf| tr -d '[:space:]')"
 }
