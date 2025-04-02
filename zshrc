@@ -161,3 +161,5 @@ compdef _gt_yargs_completions gt
 ###-end-gt-completions-###
 
 alias vim=nvim
+eval "$(direnv hook zsh)"
+export PATH="$HOME/tools/bin:$PATH"
