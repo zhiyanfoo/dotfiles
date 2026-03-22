@@ -13,8 +13,9 @@ eval $(/opt/homebrew/bin/brew shellenv)
 
 # If not running interactively, do not do anything
 # Start tmux at login
-[[ $- != *i* ]] && return
-[[ -z "$TMUX" ]] && exec tmux -2
+# [[ $- != *i* ]] && return
+# don't run tmux automatically
+# [[ -z "$TMUX" ]] && exec tmux -2
 
 export FZF_DEFAULT_COMMAND=$'fd --type f --exclude \'*.pyc\' --exclude node_modules'
 
@@ -163,3 +164,6 @@ compdef _gt_yargs_completions gt
 alias vim=nvim
 eval "$(direnv hook zsh)"
 export PATH="$HOME/tools/bin:$PATH"
+
+# Created by `pipx` on 2025-09-19 14:57:39
+export PATH="$PATH:$HOME/.local/bin"
