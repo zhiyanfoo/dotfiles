@@ -3,4 +3,10 @@
 source ~/.commonprofile
 source ~/.functions
 
-[[ -f ~/.zsh-completion ]] && source ~/.zsh-completion
+fpath=(~/.zsh-completion $fpath)
+
+# fzf
+command -v fzf >/dev/null && eval "$(fzf --zsh)"
+
+# Initialize zsh completion (must run after fpath additions from brew, etc.)
+autoload -Uz compinit && compinit
