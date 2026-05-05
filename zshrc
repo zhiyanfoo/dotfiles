@@ -10,3 +10,5 @@ command -v fzf >/dev/null && eval "$(fzf --zsh)"
 
 # Initialize zsh completion (must run after fpath additions from brew, etc.)
 autoload -Uz compinit && compinit
+
+PROMPT='> '
