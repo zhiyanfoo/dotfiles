@@ -12,3 +12,5 @@ command -v fzf >/dev/null && eval "$(fzf --zsh)"
 autoload -Uz compinit && compinit
 
 PROMPT='> '
+
+alias vim="nvim"
