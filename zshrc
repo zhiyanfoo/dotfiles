@@ -11,7 +11,10 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 command -v fzf >/dev/null && eval "$(fzf --zsh)"
 
 # Initialize zsh completion (must run after fpath additions from brew, etc.)
-autoload -Uz compinit && compinit
+# Keep the dump — and compinit's atomic-write temp files — out of $HOME.
+ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
+mkdir -p "${ZSH_COMPDUMP:h}"
+autoload -Uz compinit && compinit -d "$ZSH_COMPDUMP"
 
 PROMPT='> '
 
