@@ -11,7 +11,6 @@ set -x
 # Close any open System Preferences panes, to prevent them from overriding
 # settings we’re about to change
 
-
 ###############################################################################
 # homebrew                                                                    #
 ###############################################################################
@@ -21,13 +20,11 @@ set -x
 brew install tmux neovim deno fzf ripgrep
 brew install --cask ghostty spotify firefox
 
-
 ###############################################################################
 # language servers                                                            #
 ###############################################################################
 
 brew install gopls python-lsp-server
-
 
 ###############################################################################
 # tmux plugins                                                                #
@@ -38,11 +35,9 @@ if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
 fi
 "$HOME/.tmux/plugins/tpm/bin/install_plugins"
 
-
 ###############################################################################
 # vim plugins                                                                 #
 ###############################################################################
-
 
 ###############################################################################
 # config                                                                      #
@@ -80,7 +75,6 @@ ln -sfn $HOME/dotfiles/zsh-completion $HOME/.zsh-completion
 mkdir -p $HOME/.config/nvim/after
 ln -sfn $HOME/dotfiles/ftplugin $HOME/.config/nvim/after/ftplugin
 ln -sfn $HOME/dotfiles/lua $HOME/.config/nvim/lua
-
 
 ###############################################################################
 # Colorscheme                                                                 #
