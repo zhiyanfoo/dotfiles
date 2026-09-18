@@ -19,3 +19,5 @@ autoload -Uz compinit && compinit -d "$ZSH_COMPDUMP"
 PROMPT='> '
 
 alias vim="nvim"
+
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
