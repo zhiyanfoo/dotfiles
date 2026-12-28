@@ -11,6 +11,7 @@ set -x
 # Close any open System Preferences panes, to prevent them from overriding
 # settings we’re about to change
 
+
 ###############################################################################
 # homebrew                                                                    #
 ###############################################################################
@@ -20,11 +21,13 @@ set -x
 brew install tmux neovim deno fzf ripgrep
 brew install --cask ghostty spotify firefox
 
+
 ###############################################################################
 # language servers                                                            #
 ###############################################################################
 
 brew install gopls python-lsp-server
+
 
 ###############################################################################
 # tmux plugins                                                                #
@@ -35,9 +38,11 @@ if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
 fi
 "$HOME/.tmux/plugins/tpm/bin/install_plugins"
 
+
 ###############################################################################
 # vim plugins                                                                 #
 ###############################################################################
+
 
 ###############################################################################
 # config                                                                      #
@@ -46,13 +51,12 @@ fi
 mkdir -p "$HOME/.config"
 
 ln -sf $HOME/dotfiles/aliases $HOME/.aliases
-ln -sf $HOME/dotfiles/bash_profile $HOME/.bash_profile
+"$HOME/dotfiles/install-shell"
 ln -sf $HOME/dotfiles/commonprofile $HOME/.commonprofile
 ln -sf $HOME/dotfiles/functions $HOME/.functions
 ln -sf $HOME/dotfiles/screenrc $HOME/.screenrc
 ln -sf $HOME/dotfiles/tmux.conf $HOME/.tmux.conf
 ln -sf $HOME/dotfiles/vimrc $HOME/.vimrc
-ln -sf $HOME/dotfiles/zshrc $HOME/.zshrc
 
 # osc52-copy: puts a selection on the laptop clipboard from inside screen/ssh
 mkdir -p "$HOME/.local/bin"
@@ -76,6 +80,7 @@ mkdir -p $HOME/.config/nvim/after
 ln -sfn $HOME/dotfiles/ftplugin $HOME/.config/nvim/after/ftplugin
 ln -sfn $HOME/dotfiles/lua $HOME/.config/nvim/lua
 
+
 ###############################################################################
 # Colorscheme                                                                 #
 ##############################################################################
@@ -88,5 +93,5 @@ git config --global branch.sort -committerdate
 git config --global tag.sort version:refname
 git config --global diff.algorithm histogram
 git config --global push.autoSetupRemote true
-git config --global user.email "zhiyanfoo@gmail.com"
-git config --global user.name "Zhiyan Foo"
+git -C "$HOME/dotfiles" config --local user.email "zhiyanfoo@gmail.com"
+git -C "$HOME/dotfiles" config --local user.name "Zhiyan Foo"

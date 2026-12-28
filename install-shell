@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Install regular entry files so programs that append shell setup stay local.
+set -euo pipefail
+
+for name in bash_profile zshrc; do
+    target="$HOME/.$name"
+    if [[ -L "$target" && "$target" -ef "$HOME/dotfiles/$name" ]]; then
+        rm "$target"
+    elif [[ -e "$target" || -L "$target" ]]; then
+        if ! grep -Fqx "source \"\$HOME/dotfiles/$name\"" "$target"; then
+            echo "Leaving $target intact. Add a line to source ~/dotfiles/$name." >&2
+        fi
+        continue
+    fi
+    printf 'source "$HOME/dotfiles/%s"\n' "$name" > "$target"
+done

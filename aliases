@@ -73,6 +73,7 @@ alias kill-detached="tmux list-sessions | grep -v attached | cut -d: -f1 | xargs
 
 alias gk='ginkgo'
 
+
 #####
 
 ####### Git
@@ -181,4 +182,7 @@ alias ce="codex --yolo"
 
 # alias snc="rsync -avzh--exclude '*.d' --exclude '*.o' --exclude '*.pdf' --exclude vm --exclude out -e 'ssh -i ~/.ssh/zhiyanfoo-macbook-air.pem ubuntu@13.214.16.158' /Users/zhiyan/courses/cs246e/vm/src/ z2foo@linux.student.cs.uwaterloo.ca:/u0/z2foo/cs246e/vm/src/"
 
-[ -f ~/.aliases.local ] && source ~/.aliases.local
+if [ -r "$HOME/.config/dotfiles/local/aliases" ]; then
+    source "$HOME/.config/dotfiles/local/aliases"
+fi
+if [ -r "$HOME/.aliases.local" ]; then source "$HOME/.aliases.local"; fi

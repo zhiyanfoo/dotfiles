@@ -22,6 +22,7 @@ vim.pack.add({
   'https://github.com/Shougo/ddc-sorter_rank',
   'https://github.com/Shougo/ddc-ui-native',
   'https://github.com/neovim/nvim-lspconfig',
+  'https://github.com/Julian/lean.nvim',
   -- 'https://github.com/github/copilot.vim',
 })
 
@@ -290,6 +291,14 @@ inoremap <expr><S-TAB> pumvisible() ? '<C-p>' : '<C-h>'
 
 vim.fn['ddc#enable']()
 
+-- lean.nvim
+vim.g.lean_config = { mappings = true }
+
 -- Lua modules
 require('startup')
 require('tools')
+
+local overrides = vim.fn.expand('~/.config/dotfiles/local/nvim.lua')
+if vim.fn.filereadable(overrides) == 1 then
+  dofile(overrides)
+end

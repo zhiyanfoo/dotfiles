@@ -49,8 +49,10 @@ end
 
 vim.lsp.config('*', { on_attach = on_attach })
 
-if vim.fn.executable('gopls') == 1 then
-  vim.lsp.config('gopls', { cmd = { 'gopls', '--remote=auto' } })
+local gopls = '/opt/homebrew/bin/gopls'
+if vim.fn.executable(gopls) == 0 then gopls = 'gopls' end
+if vim.fn.executable(gopls) == 1 then
+  vim.lsp.config('gopls', { cmd = { gopls, '--remote=auto' } })
   vim.lsp.enable('gopls')
 end
 

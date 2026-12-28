@@ -92,7 +92,7 @@ pip3 install --user --upgrade pynvim 2>/dev/null \
 mkdir -p "$HOME/.config"
 
 ln -sf $HOME/dotfiles/aliases $HOME/.aliases
-ln -sf $HOME/dotfiles/bash_profile $HOME/.bash_profile
+"$HOME/dotfiles/install-shell"
 ln -sf $HOME/dotfiles/commonprofile $HOME/.commonprofile
 ln -sf $HOME/dotfiles/functions $HOME/.functions
 ln -sf $HOME/dotfiles/vimrc $HOME/.vimrc
@@ -126,5 +126,5 @@ git config --global branch.sort -committerdate
 git config --global tag.sort version:refname
 git config --global diff.algorithm histogram
 git config --global push.autoSetupRemote true
-git config --global user.email "zhiyanfoo@gmail.com"
-git config --global user.name "Zhiyan Foo"
+git -C "$HOME/dotfiles" config --local user.email "zhiyanfoo@gmail.com"
+git -C "$HOME/dotfiles" config --local user.name "Zhiyan Foo"

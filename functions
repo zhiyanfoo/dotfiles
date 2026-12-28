@@ -46,6 +46,7 @@ function gitrmbunch() {
     git ls-files | grep $1 | xargs git rm
 }
 
+
 function jcr() { 
     javac $1; 
     java $(basename $1 .java);
@@ -64,6 +65,7 @@ function create_session {
         echo "$session already exists";
         return 1;
     fi
+
 
     tmux new-session -d -s "$session" -c "$dir" -n m
     tmux split-window -v -c "$dir" -t "$session":m
@@ -119,8 +121,49 @@ delete_branches() {
     git branch | grep "^  $prefix" | xargs -I{} git branch -D {}
 }
 
+
 ansi2txt() {
     while IFS= read -r line; do
         echo "$line" | sed -r "s/\x1B\[([0-9]{1,2}(;[0-9]{1,2})?)?[m|K]//g"
     done
+}
+
+# helmdiff [helm flags] <release> [target_rev] [base_rev]
+# Diff two revisions of a helm release. base defaults to the current revision and
+# target to the one before it, so "+" lines show what `helm rollback` would apply.
+# Pass --values to diff computed values instead of rendered manifests.
+# Other flags (-n, --kube-context, ...) are forwarded to helm.
+function helmdiff() {
+    local what=manifest
+    local -a flags pos
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --values) what=values; shift ;;
+            -n|--namespace|--kube-context|--kubeconfig) flags+=("$1" "$2"); shift 2 ;;
+            -*) flags+=("$1"); shift ;;
+            *) pos+=("$1"); shift ;;
+        esac
+    done
+
+    local release="${pos[1]}"
+    if [ -z "$release" ]; then
+        echo "usage: helmdiff [--values] [-n ns] [--kube-context ctx] <release> [target_rev] [base_rev]" >&2
+        return 1
+    fi
+
+    local current
+    current=$(helm status "$release" "${flags[@]}" -o json | jq -r '.version') || return 1
+    local base="${pos[3]:-$current}"
+    local target="${pos[2]:-$((current - 1))}"
+
+    local -a get_args=("$what" "$release" "${flags[@]}")
+    [ "$what" = values ] && get_args+=(--all)
+
+    local base_out target_out
+    base_out=$(helm get "${get_args[@]}" --revision "$base") || return 1
+    target_out=$(helm get "${get_args[@]}" --revision "$target") || return 1
+
+    diff -u --color=auto \
+        --label "$release rev $base (base)" --label "$release rev $target (target)" \
+        <(print -r -- "$base_out") <(print -r -- "$target_out")
 }

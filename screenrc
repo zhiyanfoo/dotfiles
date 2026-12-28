@@ -5,12 +5,13 @@
 # never reach the outer tmux — tmux's copy-mode can only ever see screen's
 # current frame, not its history. Scrollback therefore has to live *in screen*:
 #
-#   Enter scrollback:  C-Space [   (or  C-Space Esc )
-#   Navigate (vi):     k / j,  C-u / C-d,  g / G,  / to search
+#   Enter scrollback:  wheel up at a shell; Alt/Option-wheel up inside an app
+#                      C-Space [ also works
+#   Navigate:          wheel up/down, k / j, C-u / C-d, g / G, / to search
 #   Exit:              Esc
 #
-# The mouse settings below give the trackpad its best shot at driving this, but
-# keyboard copy-mode is the dependable path through the nested tmux+screen stack.
+# The laptop tmux.conf translates wheel events into Shift-PageUp/Down in selected
+# panes. Apps that request mouse input keep their normal wheel behavior.
 
 # Prefix key: C-Space instead of the default C-a, which readline needs for
 # start-of-line. C-Space is NUL on the wire, hence the ^@ spelling. Second char
@@ -25,11 +26,10 @@ defscrollback 50000
 # scrollback. Keeps the scrollback buffer clean and linear.
 altscreen on
 
-# Enable mouse tracking. Combined with tmux's `mouse on` (already set in the
-# laptop tmux.conf), this is what gives the trackpad a chance of scrolling
-# screen's buffer; keyboard copy-mode above is the reliable fallback.
-mousetrack on
-defmousetrack on
+# Let tmux distinguish mouse-aware apps from the shell and screen copy mode.
+# Screen's own mousetrack requests wheel events but discards them at a shell.
+mousetrack off
+defmousetrack off
 
 # 256-color terminal inside screen.
 term screen-256color
@@ -70,3 +70,11 @@ markkeys ^M=^J
 register z "\012"
 bindkey -m ^M eval "process z" "writebuf" "exec $HOME/.local/bin/osc52-copy $HOME/.screen-exchange"
 bind Y eval "writebuf" "exec $HOME/.local/bin/osc52-copy $HOME/.screen-exchange"
+
+# Shift-PageUp/Down are also sent by the outer tmux's wheel bindings.
+bindkey "\033[5;2~" eval "copy" "stuff 5\031"
+bindkey -m "\033[5;2~" stuff "5\031"
+bindkey "\033[6;2~" stuff ""
+bindkey -m "\033[6;2~" stuff "5\005"
+# Dismiss the copy-mode status immediately so app mouse tracking is restored.
+bindkey -m "\033" eval "stuff \033" "redisplay"
